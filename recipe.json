@@ -1,0 +1,93 @@
+{
+  "id": "apick-vehicle-spec-lookup",
+  "bin": "vehicle-spec-lookup",
+  "title": "차량 제원 조회표",
+  "description": "차명으로 제조사·연식·등급별 배기량·연비·타이어·크기 등 제원을 조회해 비교표를 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "keyword"
+  },
+  "options": [
+    {
+      "name": "maker",
+      "help": "제조사"
+    },
+    {
+      "name": "year",
+      "help": "연식"
+    },
+    {
+      "name": "trim",
+      "help": "등급"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/vehicle_model_info",
+      "params": {
+        "maker": "{opt.maker}",
+        "model": "{input}",
+        "modelYear": "{opt.year}",
+        "trim": "{opt.trim}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제조사",
+      "path": [
+        "제원.제조사"
+      ]
+    },
+    {
+      "name": "차명",
+      "path": [
+        "제원.차명"
+      ]
+    },
+    {
+      "name": "연식",
+      "path": [
+        "제원.연식"
+      ]
+    },
+    {
+      "name": "등급",
+      "path": [
+        "제원.등급"
+      ]
+    },
+    {
+      "name": "배기량",
+      "path": [
+        "제원.배기량"
+      ]
+    },
+    {
+      "name": "연료",
+      "path": [
+        "제원.연료"
+      ]
+    },
+    {
+      "name": "복합연비",
+      "path": [
+        "제원.복합연비"
+      ]
+    },
+    {
+      "name": "전륜타이어",
+      "path": [
+        "제원.전륜타이어"
+      ]
+    },
+    {
+      "name": "전장",
+      "path": [
+        "제원.전장"
+      ]
+    }
+  ]
+}
